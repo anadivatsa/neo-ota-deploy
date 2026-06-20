@@ -1,0 +1,18 @@
+[Unit]
+Description=Neo Hub OTA Test Instance (port 5099)
+After=network-online.target wiz-lamp.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=anadivatsa
+WorkingDirectory=/home/anadivatsa/neo-ota/current
+ExecStart=/home/anadivatsa/smarthome/venv/bin/python hub.py
+Restart=on-failure
+RestartSec=5
+EnvironmentFile=-/home/anadivatsa/smarthome/hub.env
+Environment=PYTHONUNBUFFERED=1
+Environment=HUB_PORT=5099
+
+[Install]
+WantedBy=multi-user.target

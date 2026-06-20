@@ -1,0 +1,18 @@
+[Unit]
+Description=OTA Deploy Crash Recovery Check
+# Runs before hub-test.service on every boot so that any interrupted
+# health-check window is detected and rolled back before the service starts.
+Before=hub-test.service
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=anadivatsa
+ExecStart=/usr/bin/python3 /home/anadivatsa/neo-ota/ota_deploy.py --recover
+RemainAfterExit=yes
+StandardOutput=journal
+StandardError=journal
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

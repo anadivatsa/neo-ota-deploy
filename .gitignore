@@ -1,0 +1,8 @@
+ota.db
+state.json
+slots/
+current
+current.tmp
+ota.env
+__pycache__/
+*.pyc
